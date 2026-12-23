@@ -148,15 +148,6 @@ jobs:
             Resume_Jason_Yao_layer_*.png
           if-no-files-found: error
 
-      - name: Comment generated resume on pull request
-        if: github.event_name == 'push' && github.ref != 'refs/heads/source'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GITHUB_UPLOAD_TOKEN: ${{ secrets.DEPLOY_ACCESS_TOKEN }}
-          GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
-          ARTIFACT_URL: ${{ steps.upload-resume.outputs.artifact-url }}
-        run: bin/comment_pr
-
   # Only the source branch can use the deploy environment (restricted by its deployment branch policy), so
   # SOURCE_DEPLOY_PAT, which can push to master, is never exposed to other branches
   deploy:
