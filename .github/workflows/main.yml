@@ -24,7 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: write
     steps:
       # Deploy pipeline metadata
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
