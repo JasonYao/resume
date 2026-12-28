@@ -1,0 +1,38 @@
+name: Comment generated resume on pull request
+
+on:
+  workflow_run:
+    workflows:
+      - Build and deploy to GitHub Pages
+    types:
+      - completed
+
+jobs:
+  comment:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch != 'source'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout repo code
+        uses: actions/checkout@v7
+
+      - name: Download generated resume artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: resume
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Comment generated resume on pull request
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REF_NAME: ${{ github.event.workflow_run.head_branch }}
+          GITHUB_REPOSITORY_ID: ${{ github.event.workflow_run.repository.id }}
+          ARTIFACT_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+        run: bin/comment_pr
