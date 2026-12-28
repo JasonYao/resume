@@ -181,16 +181,9 @@ act
 
 ## Repo PAT Setup
 
-The repo has 2 PATs setup:
+The repo has 1 PAT setup:
 
-1. `DEPLOY_ACCESS_TOKEN`
-    - Kind: `Repo-level secret`
-    - Permissions:
-        - read-only: `content`
-        - read-write: `pull-requests`
-    - Usage: Used by all non-source and non-master branches to be able to upload the generated artifacts as a PR
-      comment:
-2. `SOURCE_DEPLOY_PAT`
+1. `SOURCE_DEPLOY_PAT`
     - Kind: `Environment-level secret`
     - Environment: `deploy`
     - Permissions:
